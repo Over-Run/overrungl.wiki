@@ -1,0 +1,73 @@
+The basic of overrungl is [Java FFM API](https://openjdk.org/jeps/424).
+
+# Interact with Natives
+
+To interact with native libraries, we don’t use JNI or other JNI-like libraries.
+
+# Method Handles
+
+To call a native function, we need to create a downcall handle.
+
+```java
+Linker.nativeLinker().downcallHandle(lookup.lookup("nativeFunction"), FunctionDescriptor.of(...));
+```
+
+```SymbolLookup::lookup``` returns an optional of `MemorySegment` which is nullable. So we can use `Optional::orElseThrow` to throw an exception when the function is not found.
+
+Also, because the type of argument `symbol` is an `Addressable`, we can pass an address of function pointer and get the method handle.
+
+```java
+handle = downcallHandle(GLFW.getProcAddress("glGetString") /* it returns a MemoryAddress */, FunctionDescriptor.of(ValueLayout.ADDRESS, ValueLayout.JAVA_INT));
+```
+
+## Invoke
+
+Calling `MethodHandle::invoke` or `invokeExact` will throw a `Throwable`, so we have to catch it or add to method signature.
+
+Because there is no exceptions in C, we can simply catch the `Throwable`.
+
+```java
+try {
+    handle.invoke(...);
+} catch (Throwable e) {
+    e.printStackTrace();
+}
+```
+
+## Type Conversion
+
+The general types can easily convert to java value types. This is the type table.
+
+| Value Layout | Parameter Type | C/C++ Type |
+|--------------|----------------|------------|
+| JAVA_BYTE    |  byte          |  char      |
+| JAVA_SHORT   |  short         |  short     |
+| JAVA_INT     |  int           |  int       |
+| JAVA_LONG    |  long          |  long long |
+| JAVA_CHAR    |  char          |  short     |
+| JAVA_BOOLEAN |  boolean       |  char      |
+| JAVA_FLOAT   |  float         |  float     |
+| JAVA_DOUBLE  |  double        |  double    |
+| ADDRESS      |  Addressable   |  pointer   |
+
+Any pointer types can directly convert to `Addressable` even it it a pointer of struct or other pointers of pointer.
+
+```
+✔️ int*
+✔️ my_struct*
+✔️ void**
+✔️ other_struct******
+```
+
+# Symbols Naming
+
+Overrungl removed the macro and function prefix when class name is same as it.
+
+```java
+// C: glfwInit()
+GLFW.init();
+// C: glGetString()
+GL10C.getString();
+// C: GL_VERSION
+GLConstC.GL_VERSION
+```
