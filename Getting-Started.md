@@ -108,7 +108,7 @@ public final class HelloWorld {
             throw new IllegalStateException("Failed to load OpenGL");
 
         // Set the clear color
-        GL.clearColor(0.4f, 0.6f, 0.9f, 1.0f);
+        GL.clearColor(1.0f, 0.0f, 0.0f, 1.0f);
 
         // Run the rendering loop until the user has attempted to close
         // the window or has pressed the ESCAPE key.
