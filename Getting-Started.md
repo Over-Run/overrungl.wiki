@@ -9,8 +9,6 @@ import org.overrun.glib.glfw.GLFW;
 import org.overrun.glib.glfw.GLFWErrorCallback;
 
 import java.lang.foreign.MemoryAddress;
-import java.lang.foreign.MemorySession;
-import java.lang.foreign.ValueLayout;
 
 import static org.overrun.glib.gl.GLConstC.*;
 
@@ -74,21 +72,17 @@ public final class HelloWorld {
         // Get the resolution of the primary monitor
         var vidMode = GLFW.getVideoMode(GLFW.getPrimaryMonitor());
         if (vidMode != null) {
-            // Open a memory session
-            try (var session = MemorySession.openShared()) {
-                // int*
-                var pWidth = session.allocate(ValueLayout.JAVA_INT);
-                var pHeight = session.allocate(ValueLayout.JAVA_INT);
-                // Get the window size passed to glfwCreateWindow
-                GLFW.ngetWindowSize(window, pWidth, pHeight);
-                // Center the window
-                GLFW.setWindowPos(
-                    window,
-                    (vidMode.width() - pWidth.get(ValueLayout.JAVA_INT, 0L)) / 2,
-                    (vidMode.height() - pHeight.get(ValueLayout.JAVA_INT, 0L)) / 2
-                );
-            }
-            // the memory session is closed automatically
+            // int*
+            int[] pWidth = new int[1];
+            int[] pHeight = new int[1];
+            // Get the window size passed to glfwCreateWindow
+            GLFW.getWindowSize(window, pWidth, pHeight);
+            // Center the window
+            GLFW.setWindowPos(
+                window,
+                (vidMode.width() - pWidth[0]) / 2,
+                (vidMode.height() - pHeight[0]) / 2
+            );
         }
 
         // Make the OpenGL context current
