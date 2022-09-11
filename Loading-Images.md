@@ -1,18 +1,15 @@
-Sometimes we need to load images, for example creating a textures. There are 2 methods to do it.
+We often need to load images, for example creating a textures. There are 2 methods to do it.
 
-# Using STB (TODO)
+# Using STB
 
 Using STB to load images is very easy.
 
 ```java
-try (var session = MemorySession.openShared()) {
-    var pw = session.allocate(ValueLayout.JAVA_INT);
-    var ph = session.allocate(ValueLayout.JAVA_INT);
-    var pc = session.allocate(ValueLayout.JAVA_INT);
-    var img = STBImage.nload("Local.png", pw, ph, pc, STBImage.RGB_ALPHA);
-    GL.texImage2D(..., img);
-    STBImage.free(img);
-}
+// ref pw, ph, pc for width, height and components
+int[] pw = new int[1], ph = new int[1], pc = new int[1];
+var img = STBImage.load("Local.png", pw, ph, pc, STBImage.RGB_ALPHA);
+GL.texImage2D(..., img);
+STBImage.free(img);
 ```
 
 # Using `BufferedImage` (Not Recommended)
