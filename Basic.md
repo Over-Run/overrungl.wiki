@@ -22,15 +22,15 @@ handle = downcallHandle(GLFW.getProcAddress("glGetString") /* it returns a Memor
 
 ## Invoke
 
-Calling `MethodHandle::invoke` or `invokeExact` will throw a `Throwable`, so we have to catch it or add to method signature.
+`MethodHandle::invoke` or `invokeExact` throw a `Throwable`, so we have to catch it or add to method signature.
 
-Because there is no exceptions in C, we can simply catch the `Throwable`.
+Because it is in C, we can simply catch the `Throwable` and throw an impossible error.
 
 ```java
 try {
     handle.invoke(...);
 } catch (Throwable e) {
-    e.printStackTrace();
+    throw new AssertionError("should not reach here");
 }
 ```
 
@@ -61,13 +61,15 @@ Any pointer types can directly convert to `Addressable` even it it a pointer of 
 
 # Symbols Naming
 
-Overrungl removed the macro and function prefix when class name is same as it.
+OverrunGL removed the macro and function prefix when class name is same as it.
 
 ```java
 // C: glfwInit()
 GLFW.init();
 // C: glGetString()
 GL10C.getString();
-// C: GL_VERSION
+// or
+GL.getString();
+// C: GL_VERSION, can be used with static import
 GLConstC.GL_VERSION
 ```
