@@ -9,8 +9,8 @@ try (var session = MemorySession.openShared()) {
     var pw = session.allocate(ValueLayout.JAVA_INT);
     var ph = session.allocate(ValueLayout.JAVA_INT);
     var pc = session.allocate(ValueLayout.JAVA_INT);
-    var img = STBImage.load("Local.png", pw, ph, pc, STBI_rgb_alpha);
-    GL10C.texImage2D(..., img);
+    var img = STBImage.nload("Local.png", pw, ph, pc, STBImage.RGB_ALPHA);
+    GL.texImage2D(..., img);
     STBImage.free(img);
 }
 ```
@@ -36,11 +36,11 @@ try (var is = ClassLoader.getSystemResource("Classpath.png")) {
         int b = arr[i] & 0xff;
         arr[i] = a << 24 | b << 16 | g << 8 | r;
     }
-    GL10C.texImage2D(..., GL_RGBA, arr);
+    GL.texImage2D(..., GL_RGBA, arr);
     // ---
     // 2. GL_BGRA
     int[] arr = img.getRGB(0, 0, w, h, new int[w * h], 0, w);
     // Required order is ARGB so no need to re-order
-    GL10C.texImage2D(..., GL_BGRA, arr);
+    GL.texImage2D(..., GL_BGRA, arr);
 }
 ```
