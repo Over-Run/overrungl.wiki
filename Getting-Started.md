@@ -1,5 +1,5 @@
-It's currently used JDK 19 early access version.
-Next we'll create a window with red background color using GLFW and OpenGL.
+It's currently using JDK 19.  
+Now we'll create a window with red background color using GLFW and OpenGL.
 
 ```java
 import org.overrun.glib.gl.GL;
