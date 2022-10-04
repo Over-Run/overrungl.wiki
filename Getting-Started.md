@@ -70,11 +70,9 @@ public final class HelloWorld {
             GL.viewport(0, 0, width, height));
 
         // Get the resolution of the primary monitor
-        var vidMode = GLFW.getVideoMode(GLFW.getPrimaryMonitor());
-        if (vidMode != null) {
+        GLFWVidMode.withNotNull(GLFW.getPrimaryMonitor(), MemorySession::openShared, vidMode -> {
             // int*
-            int[] pWidth = new int[1];
-            int[] pHeight = new int[1];
+            int[] pWidth = new int[1], pHeight = new int[1];
             // Get the window size passed to glfwCreateWindow
             GLFW.getWindowSize(window, pWidth, pHeight);
             // Center the window
