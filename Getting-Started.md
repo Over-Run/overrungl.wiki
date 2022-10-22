@@ -7,10 +7,8 @@ import org.overrun.glib.gl.GLCaps;
 import org.overrun.glib.glfw.Callbacks;
 import org.overrun.glib.glfw.GLFW;
 import org.overrun.glib.glfw.GLFWErrorCallback;
-import org.overrun.glib.glfw.GLFWVidMode;
 
 import java.lang.foreign.MemoryAddress;
-import java.lang.foreign.MemorySession;
 
 import static org.overrun.glib.gl.GLConstC.*;
 
