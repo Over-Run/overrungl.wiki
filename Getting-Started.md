@@ -95,7 +95,7 @@ public final class HelloWorld {
         // Load OpenGL capabilities with GLFW.
         // The default loading function uses a compatibility profile,
         // which can access deprecated and removed functions.
-        if (GLCaps.load(GLFW::getProcAddress) == 0)
+        if (GLCaps.loadShared(GLFW::getProcAddress) == 0)
             throw new IllegalStateException("Failed to load OpenGL");
 
         // Set the clear color
