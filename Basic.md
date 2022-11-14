@@ -1,6 +1,6 @@
-The basic of overrungl is [Java FFM API](https://openjdk.org/jeps/424).
+The basic of OverrunGL is [Java FFM API](https://openjdk.org/jeps/424).
 
-# Interact with Natives
+# Interact with Native Libraries
 
 To interact with native libraries, we don’t use JNI or other JNI-like libraries.
 
@@ -24,7 +24,7 @@ handle = downcallHandle(GLFW.getProcAddress("glGetString") /* it returns a Memor
 
 `MethodHandle::invoke` or `invokeExact` throw a `Throwable`, so we have to catch it or add to method signature.
 
-Because it is in C, we can simply catch the `Throwable` and throw an impossible error.
+Because it is in C, we can simply catch the `Throwable` and throw an impossible error. However, there are still exceptions can be occured, if the function descriptor is not matching the method signature.
 
 ```java
 try {
