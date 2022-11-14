@@ -30,7 +30,7 @@ Because it is in C, we can simply catch the `Throwable` and throw an impossible 
 try {
     handle.invoke(...);
 } catch (Throwable e) {
-    throw new AssertionError("should not reach here");
+    throw new AssertionError("should not reach here", e);
 }
 ```
 
