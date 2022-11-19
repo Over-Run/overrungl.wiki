@@ -9,6 +9,7 @@ import org.overrun.glib.glfw.GLFW;
 import org.overrun.glib.glfw.GLFWErrorCallback;
 
 import java.lang.foreign.MemoryAddress;
+import java.lang.foreign.MemorySession;
 
 import static org.overrun.glib.gl.GLConstC.*;
 
@@ -22,7 +23,10 @@ public final class HelloWorld {
     private MemoryAddress window;
 
     public void run() {
-        init();
+        try (var session = MemorySession.openShared()) {
+            init(session);
+            load();
+        }
         loop();
 
         // Free the window callbacks and destroy the window
@@ -34,7 +38,7 @@ public final class HelloWorld {
         GLFW.setErrorCallback(null);
     }
 
-    private void init() {
+    private void init(MemorySession session) {
         // Set up an error callback. The default implementation
         // will print the error message in System.err.
         GLFWErrorCallback.createPrint().set();
@@ -53,7 +57,7 @@ public final class HelloWorld {
         GLFW.windowHint(GLFW.RESIZABLE, true);
 
         // Create the window
-        window = GLFW.createWindow(300, 300, "Hello World!", MemoryAddress.NULL, MemoryAddress.NULL);
+        window = GLFW.createWindow(session, 300, 300, "Hello World!", MemoryAddress.NULL, MemoryAddress.NULL);
         if (window == MemoryAddress.NULL)
             throw new RuntimeException("Failed to create the GLFW window");
 
@@ -70,7 +74,7 @@ public final class HelloWorld {
             GL.viewport(0, 0, width, height));
 
         // Get the resolution of the primary monitor
-        var vidMode = GLFW.getVideoMode(GLFW.getPrimaryMonitor());
+        var vidMode = GLFW.getVideoMode(session, GLFW.getPrimaryMonitor());
         if (vidMode != null) {
             // Get the window size passed to GLFW.createWindow
             var size = GLFW.getWindowSize(window);
@@ -91,7 +95,7 @@ public final class HelloWorld {
         GLFW.showWindow(window);
     }
 
-    private void loop() {
+    private void load() {
         // Load OpenGL capabilities with GLFW.
         // The default loading function uses a compatibility profile,
         // which can access deprecated and removed functions.
@@ -99,8 +103,10 @@ public final class HelloWorld {
             throw new IllegalStateException("Failed to load OpenGL");
 
         // Set the clear color
-        GL.clearColor(1.0f, 0.0f, 0.0f, 1.0f);
+        GL.clearColor(0.4f, 0.6f, 0.9f, 1.0f);
+    }
 
+    private void loop() {
         // Run the rendering loop until the user has attempted to close
         // the window or has pressed the ESCAPE key.
         while (!GLFW.windowShouldClose(window)) {
