@@ -3,7 +3,7 @@ Now we'll create a window with red background color using GLFW and OpenGL.
 
 ```java
 import org.overrun.glib.gl.GL;
-import org.overrun.glib.gl.GLCaps;
+import org.overrun.glib.gl.GLLoader;
 import org.overrun.glib.glfw.Callbacks;
 import org.overrun.glib.glfw.GLFW;
 import org.overrun.glib.glfw.GLFWErrorCallback;
@@ -23,8 +23,8 @@ public final class HelloWorld {
     private MemoryAddress window;
 
     public void run() {
-        try (var session = MemorySession.openShared()) {
-            init(session);
+        try (var arena = MemorySession.openShared()) {
+            init(arena);
             load();
         }
         loop();
@@ -38,7 +38,7 @@ public final class HelloWorld {
         GLFW.setErrorCallback(null);
     }
 
-    private void init(MemorySession session) {
+    private void init(MemorySession arena) {
         // Set up an error callback. The default implementation
         // will print the error message in System.err.
         GLFWErrorCallback.createPrint().set();
@@ -57,7 +57,7 @@ public final class HelloWorld {
         GLFW.windowHint(GLFW.RESIZABLE, true);
 
         // Create the window
-        window = GLFW.createWindow(session, 300, 300, "Hello World!", MemoryAddress.NULL, MemoryAddress.NULL);
+        window = GLFW.createWindow(arena, 300, 300, "Hello World!", MemoryAddress.NULL, MemoryAddress.NULL);
         if (window == MemoryAddress.NULL)
             throw new RuntimeException("Failed to create the GLFW window");
 
@@ -74,7 +74,7 @@ public final class HelloWorld {
             GL.viewport(0, 0, width, height));
 
         // Get the resolution of the primary monitor
-        var vidMode = GLFW.getVideoMode(session, GLFW.getPrimaryMonitor());
+        var vidMode = GLFW.getVideoMode(arena, GLFW.getPrimaryMonitor());
         if (vidMode != null) {
             // Get the window size passed to GLFW.createWindow
             var size = GLFW.getWindowSize(window);
@@ -99,7 +99,7 @@ public final class HelloWorld {
         // Load OpenGL capabilities with GLFW.
         // The default loading function uses a compatibility profile,
         // which can access deprecated and removed functions.
-        if (GLCaps.loadShared(GLFW::getProcAddress) == 0)
+        if (GLLoader.loadShared(GLFW::getProcAddress) == null)
             throw new IllegalStateException("Failed to load OpenGL");
 
         // Set the clear color
