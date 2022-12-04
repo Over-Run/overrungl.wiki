@@ -1,4 +1,4 @@
-The basic of OverrunGL is [Java FFM API](https://openjdk.org/jeps/424).
+OverrunGL is designed base on [Java FFM API](https://openjdk.org/jeps/434).
 
 # Interact with Native Libraries
 
@@ -9,15 +9,15 @@ To interact with native libraries, we don’t use JNI or other JNI-like librarie
 To call a native function, we need to create a downcall handle.
 
 ```java
-Linker.nativeLinker().downcallHandle(lookup.lookup("nativeFunction"), FunctionDescriptor.of(...));
+Linker.nativeLinker().downcallHandle(lookup.find("nativeFunction"), FunctionDescriptor.of(...));
 ```
 
-```SymbolLookup::lookup``` returns an optional of `MemorySegment` which is nullable. So we can use `Optional::orElseThrow` to throw an exception when the function is not found.
+```SymbolLookup::find``` returns an optional of `MemorySegment` which is nullable. So we can use `Optional::orElseThrow` to throw an exception when the function is not found.
 
-Also, because the type of argument `symbol` is an `Addressable`, we can pass an address of function pointer and get the method handle.
+Also, because the type of argument `symbol` is an `MemorySegment`, we can pass an address of function pointer and get the method handle.
 
 ```java
-handle = downcallHandle(GLFW.getProcAddress("glGetString") /* it returns a MemoryAddress */, FunctionDescriptor.of(ValueLayout.ADDRESS, ValueLayout.JAVA_INT));
+handle = downcallHandle(GLFW.getProcAddress("glGetString") /* it returns a MemorySegment */, FunctionDescriptor.of(ValueLayout.ADDRESS, ValueLayout.JAVA_INT));
 ```
 
 ## Invoke
@@ -28,7 +28,7 @@ Because it is in C, we can simply catch the `Throwable` and throw an impossible 
 
 ```java
 try {
-    handle.invoke(...);
+    handle.invokeExact(...);
 } catch (Throwable e) {
     throw new AssertionError("should not reach here", e);
 }
@@ -48,9 +48,9 @@ The general types can easily convert to java value types. This is the type table
 | JAVA_BOOLEAN |  boolean       |  char      |
 | JAVA_FLOAT   |  float         |  float     |
 | JAVA_DOUBLE  |  double        |  double    |
-| ADDRESS      |  Addressable   |  pointer   |
+| ADDRESS      |  MemorySegment |  pointer   |
 
-Any pointer types can directly convert to `Addressable` even it it a pointer of struct or other pointers of pointer.
+Any pointer types can directly convert to `MemorySegment` even it it a pointer of struct or other pointers of pointer.
 
 ```
 ✔️ int*
