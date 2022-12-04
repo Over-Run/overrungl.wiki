@@ -1,4 +1,4 @@
-The pointer type of method parameters are all converted to `Addressable`, or `MemoryAddress` for return type.
+The pointer type of method parameters are all converted to `MemorySegment`.
 
 # Access and Assign
 
@@ -6,7 +6,7 @@ No-`const` pointer types can be assigned from native functions. We overload it t
 
 ```java
 // C: void load(int* result)
-void load(Addressable result);
+void load(MemorySegment result);
 void load(SegmentAllocator allocator, int[] result) {
     MemorySegment seg = allocator.allocate(JAVA_INT);
     load(seg);
@@ -18,7 +18,7 @@ This also applied to array in C.
 
 ```java
 // C: void get(int* results);
-void get(Addressable results);
+void get(MemorySegment results);
 void get(SegmentAllocator allocator, int[] results) {
     MemorySegment seg = allocator.allocateArray(JAVA_INT, results/* .length */);
     get(results);
@@ -30,7 +30,7 @@ For `const` array type, simply allocate an array.
 
 ```java
 // C: void set(int* const values);
-void set(Addressable values);
+void set(MemorySegment values);
 void set(SegmentAllocator allocator, int[] values) {
     set(allocator.allocateArray(JAVA_INT, values));
 }
