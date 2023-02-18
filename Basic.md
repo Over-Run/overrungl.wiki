@@ -4,27 +4,29 @@ OverrunGL is designed base on [Java FFM API](https://openjdk.org/jeps/434).
 
 To interact with native libraries, we don’t use JNI or other JNI-like libraries.
 
-# Method Handles
+## Method Handles
 
-To call a native function, we need to create a downcall handle.
-
-```java
-Linker.nativeLinker().downcallHandle(lookup.find("nativeFunction"), FunctionDescriptor.of(...));
-```
-
-```SymbolLookup::find``` returns an optional of `MemorySegment` which is nullable. So we can use `Optional::orElseThrow` to throw an exception when the function is not found.
-
-Also, because the type of argument `symbol` is an `MemorySegment`, we can pass an address of function pointer and get the method handle.
+To invoke a native function, we need to create a downcall handle.
 
 ```java
-handle = downcallHandle(GLFW.getProcAddress("glGetString") /* it returns a MemorySegment */, FunctionDescriptor.of(ValueLayout.ADDRESS, ValueLayout.JAVA_INT));
+Linker.nativeLinker().downcallHandle(lookup.find("nativeFunction").get(), FunctionDescriptor.of(...));
 ```
 
-## Invoke
+```SymbolLookup::find``` returns a nullable optional of `MemorySegment`, so we can use `Optional::orElseThrow` to throw
+an exception when the function is not found.
 
-`MethodHandle::invoke` or `invokeExact` throw a `Throwable`, so we have to catch it or add to method signature.
+We can also pass an address of a function pointer, because `downcallHandle` accepts `MemorySegment`.
 
-Because it is in C, we can simply catch the `Throwable` and throw an impossible error. However, there are still exceptions can be occured, if the function descriptor is not matching the method signature.
+```java
+handle = downcallHandle(GLFW.getProcAddress("glGetString") /* it returns a MemorySegment */, FunctionDescriptor.of(ADDRESS, JAVA_INT));
+```
+
+### Invokation
+
+`MethodHandle::invoke` or `invokeExact` throws a `Throwable`, so we have to catch it or add it to method signature.
+
+We just rethrow the exception we caught, so we can see what happened and create
+an [issue](https://github.com/Over-Run/overrungl/issues).
 
 ```java
 try {
@@ -34,23 +36,26 @@ try {
 }
 ```
 
-## Type Conversion
+## C Types -> Java Types
 
-The general types can easily convert to java value types. This is the type table.
+`FunctionDescriptor` is a _carrier_ of the memory layouts. We use a corresponding `FunctionDescriptor` to pass and get
+the values.
+
+The types in the table this below are directly converted from/to C.
 
 | Value Layout | Parameter Type | C/C++ Type |
 |--------------|----------------|------------|
-| JAVA_BYTE    |  byte          |  char      |
-| JAVA_SHORT   |  short         |  short     |
-| JAVA_INT     |  int           |  int       |
-| JAVA_LONG    |  long          |  long long |
-| JAVA_CHAR    |  char          |  short     |
-| JAVA_BOOLEAN |  boolean       |  char      |
-| JAVA_FLOAT   |  float         |  float     |
-| JAVA_DOUBLE  |  double        |  double    |
-| ADDRESS      |  MemorySegment |  pointer   |
+| JAVA_BYTE    | byte           | char       |
+| JAVA_SHORT   | short          | short      |
+| JAVA_INT     | int            | int        |
+| JAVA_LONG    | long           | long long  |
+| JAVA_CHAR    | char           | short      |
+| JAVA_BOOLEAN | boolean        | char/bool  |
+| JAVA_FLOAT   | float          | float      |
+| JAVA_DOUBLE  | double         | double     |
+| ADDRESS      | MemorySegment  | pointer    |
 
-Any pointer types can directly convert to `MemorySegment` even it it a pointer of struct or other pointers of pointer.
+Any pointer types can directly convert to `MemorySegment` even if it is a pointer of struct or other pointers of pointer.
 
 ```
 ✔️ int*
@@ -59,9 +64,9 @@ Any pointer types can directly convert to `MemorySegment` even it it a pointer o
 ✔️ other_struct******
 ```
 
-# Symbols Naming
+## Naming Convention
 
-OverrunGL removed the macro and function prefix when class name is same as it.
+OverrunGL removes the prefix of the macros and functions when the wrapper class name is _similar_ to it.
 
 ```java
 // C: glfwInit()
@@ -70,6 +75,6 @@ GLFW.init();
 GL10C.getString();
 // or
 GL.getString();
-// C: GL_VERSION, can be used with static import
+// C: GL_VERSION, should be used with static import
 GLConstC.GL_VERSION
 ```
