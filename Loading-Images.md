@@ -1,4 +1,4 @@
-We often need to load images, for example creating a textures. There are 2 methods to do it.
+We often need to load images such as creating a textures. There are 2 methods to do it.
 
 # Using STB
 
@@ -11,6 +11,21 @@ var img = STBImage.load("Local.png", pw, ph, pc, STBImage.RGB_ALPHA);
 GL.texImage2D(..., img);
 STBImage.free(img);
 ```
+
+or
+
+```java
+try (var stack = MemoryStack.stackPush()) {
+    var pw = stack.malloc(JAVA_INT);
+    var ph = stack.malloc(JAVA_INT);
+    var pc = stack.malloc(JAVA_INT);
+    var img = STBImage.load("Local.png", pw, ph, pc, STBImage.RGB_ALPHA);
+    GL.texImage2D(..., img);
+    STBImage.free(img);
+}
+```
+
+Note that you **always** need to use `STBImage.free` to release the memory, because OverrunGL doesn't track it in the debug allocator.
 
 # Using `BufferedImage` (Not Recommended)
 
