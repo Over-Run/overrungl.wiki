@@ -1,15 +1,16 @@
-It's currently using JDK 19.  
+It's currently using JDK 20.  
 Now we'll create a window with red background color using GLFW and OpenGL.
 
 ```java
+import org.overrun.glib.RuntimeHelper;
 import org.overrun.glib.gl.GL;
 import org.overrun.glib.gl.GLLoader;
 import org.overrun.glib.glfw.Callbacks;
 import org.overrun.glib.glfw.GLFW;
 import org.overrun.glib.glfw.GLFWErrorCallback;
 
-import java.lang.foreign.MemoryAddress;
-import java.lang.foreign.MemorySession;
+import java.lang.foreign.Arena;
+import java.lang.foreign.MemorySegment;
 
 import static org.overrun.glib.gl.GLConstC.*;
 
@@ -20,10 +21,10 @@ import static org.overrun.glib.gl.GLConstC.*;
  */
 public final class HelloWorld {
     /* The window handle */
-    private MemoryAddress window;
+    private MemorySegment window;
 
     public void run() {
-        try (var arena = MemorySession.openShared()) {
+        try (var arena = Arena.openShared()) {
             init(arena);
             load();
         }
@@ -38,7 +39,7 @@ public final class HelloWorld {
         GLFW.setErrorCallback(null);
     }
 
-    private void init(MemorySession arena) {
+    private void init(Arena arena) {
         // Set up an error callback. The default implementation
         // will print the error message in System.err.
         GLFWErrorCallback.createPrint().set();
@@ -57,8 +58,8 @@ public final class HelloWorld {
         GLFW.windowHint(GLFW.RESIZABLE, true);
 
         // Create the window
-        window = GLFW.createWindow(arena, 300, 300, "Hello World!", MemoryAddress.NULL, MemoryAddress.NULL);
-        if (window == MemoryAddress.NULL)
+        window = GLFW.createWindow(arena, 300, 300, "Hello World!", MemorySegment.NULL, MemorySegment.NULL);
+        if (window.address() == RuntimeHelper.NULL)
             throw new RuntimeException("Failed to create the GLFW window");
 
         // Set up a key callback. It will be called every time a key is pressed, repeated or released.
@@ -74,7 +75,7 @@ public final class HelloWorld {
             GL.viewport(0, 0, width, height));
 
         // Get the resolution of the primary monitor
-        var vidMode = GLFW.getVideoMode(arena, GLFW.getPrimaryMonitor());
+        var vidMode = GLFW.getVideoMode(arena.scope(), GLFW.getPrimaryMonitor());
         if (vidMode != null) {
             // Get the window size passed to GLFW.createWindow
             var size = GLFW.getWindowSize(window);
@@ -99,7 +100,7 @@ public final class HelloWorld {
         // Load OpenGL capabilities with GLFW.
         // The default loading function uses a compatibility profile,
         // which can access deprecated and removed functions.
-        if (GLLoader.loadShared(GLFW::getProcAddress) == null)
+        if (GLLoader.loadConfined(GLFW::getProcAddress) == null)
             throw new IllegalStateException("Failed to load OpenGL");
 
         // Set the clear color
