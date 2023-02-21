@@ -13,7 +13,7 @@ If shared not found in jar, find it in `${overrungl.natives}/basename.suffix`.
 
 The native libraries of these modules can be imported with `io.github.over-run:overrungl-<moduleName>:[overrunglVersion]:natives-<classifier>`.
 
-# Native Archs
+# Supported Architectures of the Native Libraries
 
 The classifier is in the brackets.
 
