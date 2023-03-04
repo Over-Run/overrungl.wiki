@@ -13,9 +13,9 @@ If shared not found in jar, find it in `${overrungl.natives}/basename.suffix`.
 
 The native libraries of these modules can be imported with `io.github.over-run:overrungl-<moduleName>:[overrunglVersion]:natives-<classifier>`.
 
-# Supported Architectures of the Native Libraries
+## Supported Architectures
 
-The classifier is in the brackets.
+The `<classifier>` is in the brackets.
 
 | Module/Arch | Linux x64 (linux)  | Linux ARM32 (linux-arm32) | Linux ARM64 (linux-arm64) | macOS x64 (macos)  | macOS ARM64 (macos-arm64) | Windows x86 (windows-x86) | Windows x64 (windows) | Windows ARM64 (windows-arm64) |
 |-------------|:------------------:|:-------------------------:|:-------------------------:|:------------------:|:-------------------------:|:-------------------------:|:---------------------:|:-----------------------------:|
