@@ -12,8 +12,6 @@ import org.overrun.glib.glfw.GLFWErrorCallback;
 import java.lang.foreign.Arena;
 import java.lang.foreign.MemorySegment;
 
-import static org.overrun.glib.gl.GLConstC.*;
-
 /**
  * Hello world
  *
@@ -112,7 +110,7 @@ public final class HelloWorld {
         // the window or has pressed the ESCAPE key.
         while (!GLFW.windowShouldClose(window)) {
             // clear the framebuffer
-            GL.clear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+            GL.clear(GL.COLOR_BUFFER_BIT | GL.DEPTH_BUFFER_BIT);
 
             // swap the color buffers
             GLFW.swapBuffers(window);
