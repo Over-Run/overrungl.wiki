@@ -1,3 +1,20 @@
 Welcome to the OverrunGL wiki!
 
 This wiki introduced the design, showed the difference to [LWJGL](https://github.com/LWJGL/lwjgl3) and provided some tutorials.
+
+## Goals
+
+Our goal is to support these libraries with full document:
+
+- [x] [GLFW](https://www.glfw.org/) 3.3.8 (Currently 100%)
+- [ ] [OpenGL](https://www.khronos.org/opengl/) 4.6 (Currently 39%)
+- [ ] [STB](https://github.com/nothings/stb) (Currently 23%)
+- [ ] [Vulkan](https://www.vulkan.org/) (Currently 0%)
+- [ ] [OpenAL](https://www.openal.org/) (Currently 0%)
+- [ ] [FreeType](https://freetype.org/) (Currently 0%)
+
+Checked item means it is full functional but might be not documented.
+
+|                         Total Progress                         |
+|:--------------------------------------------------------------:|
+| ![total progress](https://progress-bar.dev/27/?title=progress) |
