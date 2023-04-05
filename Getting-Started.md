@@ -73,7 +73,7 @@ public final class HelloWorld {
             GL.viewport(0, 0, width, height));
 
         // Get the resolution of the primary monitor
-        var vidMode = GLFW.getVideoMode(arena.scope(), GLFW.getPrimaryMonitor());
+        var vidMode = GLFW.getVideoMode(arena, GLFW.getPrimaryMonitor());
         if (vidMode != null) {
             // Get the window size passed to GLFW.createWindow
             var size = GLFW.getWindowSize(window);
@@ -98,7 +98,7 @@ public final class HelloWorld {
         // Load OpenGL capabilities with GLFW.
         // The default loading function uses a compatibility profile,
         // which can access deprecated and removed functions.
-        if (GLLoader.loadConfined(GLFW::getProcAddress) == null)
+        if (GLLoader.loadConfined(GLFW::ngetProcAddress) == null)
             throw new IllegalStateException("Failed to load OpenGL");
 
         // Set the clear color
