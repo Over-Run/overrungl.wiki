@@ -1,4 +1,4 @@
-It's currently using JDK 20.  
+It's currently using JDK 21.  
 Now we'll create a window with red background color using GLFW and OpenGL.
 
 ```java
@@ -22,7 +22,7 @@ public final class HelloWorld {
     private MemorySegment window;
 
     public void run() {
-        try (var arena = Arena.openShared()) {
+        try (var arena = Arena.ofShared()) {
             init(arena);
             load();
         }
@@ -43,9 +43,7 @@ public final class HelloWorld {
         GLFWErrorCallback.createPrint().set();
 
         // Initialize GLFW. Most GLFW functions will not work before doing this.
-        if (!GLFW.init()) {
-            throw new IllegalStateException("Unable to initialize GLFW");
-        }
+        RuntimeHelper.check(GLFW.init(), "Unable to initialize GLFW");
 
         // Configure GLFW
         // optional, the current window hints are already the default
@@ -57,8 +55,7 @@ public final class HelloWorld {
 
         // Create the window
         window = GLFW.createWindow(arena, 300, 300, "Hello World!", MemorySegment.NULL, MemorySegment.NULL);
-        if (window.address() == RuntimeHelper.NULL)
-            throw new RuntimeException("Failed to create the GLFW window");
+        RuntimeHelper.check(!RuntimeHelper.isNullptr(window), "Failed to create the GLFW window");
 
         // Set up a key callback. It will be called every time a key is pressed, repeated or released.
         GLFW.setKeyCallback(window, (handle, key, scancode, action, mods) -> {
@@ -98,8 +95,7 @@ public final class HelloWorld {
         // Load OpenGL capabilities with GLFW.
         // The default loading function uses a compatibility profile,
         // which can access deprecated and removed functions.
-        if (GLLoader.loadConfined(GLFW::ngetProcAddress) == null)
-            throw new IllegalStateException("Failed to load OpenGL");
+        RuntimeHelper.check(GLLoader.loadConfined(GLFW::ngetProcAddress) != null, "Failed to load OpenGL");
 
         // Set the clear color
         GL.clearColor(0.4f, 0.6f, 0.9f, 1.0f);
