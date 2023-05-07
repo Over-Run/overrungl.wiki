@@ -1,5 +1,5 @@
-It's currently using JDK 21.  
-Now we'll create a window with red background color using GLFW and OpenGL.
+This starting program uses JDK 21.  
+It creates a window with sky blue background color using GLFW and OpenGL.
 
 ```java
 import org.overrun.glib.RuntimeHelper;
