@@ -8,6 +8,7 @@ import org.overrun.glib.gl.GLLoader;
 import org.overrun.glib.glfw.Callbacks;
 import org.overrun.glib.glfw.GLFW;
 import org.overrun.glib.glfw.GLFWErrorCallback;
+import org.overrun.glib.util.MemoryStack;
 
 import java.lang.foreign.Arena;
 import java.lang.foreign.MemorySegment;
@@ -22,10 +23,8 @@ public final class HelloWorld {
     private MemorySegment window;
 
     public void run() {
-        try (var arena = Arena.ofShared()) {
-            init(arena);
-            load();
-        }
+        init();
+        load();
         loop();
 
         // Free the window callbacks and destroy the window
@@ -37,7 +36,7 @@ public final class HelloWorld {
         GLFW.setErrorCallback(null);
     }
 
-    private void init(Arena arena) {
+    private void init() {
         // Set up an error callback. The default implementation
         // will print the error message in System.err.
         GLFWErrorCallback.createPrint().set();
@@ -53,8 +52,11 @@ public final class HelloWorld {
         // the window will be resizable
         GLFW.windowHint(GLFW.RESIZABLE, true);
 
-        // Create the window
-        window = GLFW.createWindow(arena, 300, 300, "Hello World!", MemorySegment.NULL, MemorySegment.NULL);
+        // Create the window and use the memory stack to allocate the title.
+        // We don't need to use an Arena because the title is short
+        try (var stack = MemoryStack.stackPush()) {
+            window = GLFW.createWindow(arena, 300, 300, "Hello World!", MemorySegment.NULL, MemorySegment.NULL);
+        }
         RuntimeHelper.check(!RuntimeHelper.isNullptr(window), "Failed to create the GLFW window");
 
         // Set up a key callback. It will be called every time a key is pressed, repeated or released.
@@ -70,7 +72,7 @@ public final class HelloWorld {
             GL.viewport(0, 0, width, height));
 
         // Get the resolution of the primary monitor
-        var vidMode = GLFW.getVideoMode(arena, GLFW.getPrimaryMonitor());
+        var vidMode = GLFW.getVideoMode(GLFW.getPrimaryMonitor());
         if (vidMode != null) {
             // Get the window size passed to GLFW.createWindow
             var size = GLFW.getWindowSize(window);
