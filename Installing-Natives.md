@@ -23,8 +23,8 @@ The native libraries of these modules can be imported with `io.github.over-run:o
 
 The `<classifier>` is in the brackets.
 
-| Module/Arch | Linux x64 (linux)  | Linux ARM32 (linux-arm32) | Linux ARM64 (linux-arm64) | macOS x64 (macos)  | macOS ARM64 (macos-arm64) | Windows x86 (windows-x86) | Windows x64 (windows) | Windows ARM64 (windows-arm64) |
-|-------------|:------------------:|:-------------------------:|:-------------------------:|:------------------:|:-------------------------:|:-------------------------:|:---------------------:|:-----------------------------:|
-| GLFW        | :heavy_check_mark: |            :x:            |    :heavy_check_mark:     | :heavy_check_mark: |    :heavy_check_mark:     |    :heavy_check_mark:     |  :heavy_check_mark:   |              :x:              |
-| STB         | :heavy_check_mark: |    :heavy_check_mark:     |    :heavy_check_mark:     | :heavy_check_mark: |    :heavy_check_mark:     |    :heavy_check_mark:     |  :heavy_check_mark:   |      :heavy_check_mark:       |
+| Module/Arch | Linux x64 (linux)  | Linux ARM32 (linux-arm32) | Linux ARM64 (linux-arm64) | macOS x64 (macos)  | macOS ARM64 (macos-arm64) | Windows x64 (windows) | Windows ARM64 (windows-arm64) |
+|-------------|:------------------:|:-------------------------:|:-------------------------:|:------------------:|:-------------------------:|:---------------------:|:-----------------------------:|
+| GLFW        | :heavy_check_mark: |            :x:            |    :heavy_check_mark:     | :heavy_check_mark: |    :heavy_check_mark:     |  :heavy_check_mark:   |              :x:              |
+| STB         | :heavy_check_mark: |    :heavy_check_mark:     |    :heavy_check_mark:     | :heavy_check_mark: |    :heavy_check_mark:     |  :heavy_check_mark:   |      :heavy_check_mark:       |
 
