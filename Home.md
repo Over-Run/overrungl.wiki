@@ -12,7 +12,7 @@ Our goal is to support these libraries with full document:
 - [ ] [Vulkan](https://www.vulkan.org/) (Currently 0%)
 - [ ] [OpenAL](https://www.openal.org/) (Currently 0%)
 - [ ] [FreeType](https://freetype.org/) (Currently 0%)
-- [ ] [zstd](https://facebook.github.io/zstd/) (Currently 0%)
+- [ ] [Zstandard](https://facebook.github.io/zstd/) (Currently 0%)
 
 Checked item means it is full functional but might be not documented.
 
