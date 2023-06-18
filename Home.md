@@ -9,7 +9,7 @@ Our goal is to support these 9 libraries with full document:
 - [ ] [Assimp](https://github.com/assimp/assimp) (Currently 0%)
 - [ ] [FreeType](https://freetype.org/) (Currently 0%)
 - [x] [GLFW](https://www.glfw.org/) 3.3.8 (Currently 100%)
-- [ ] [Native File Dialog](https://github.com/mlabbe/nativefiledialog) (Currently 0%)
+- [ ] [Native File Dialog Extended](https://github.com/btzy/nativefiledialog-extended) (Currently 0%)
 - [ ] [OpenAL](https://www.openal.org/) (Currently 0%)
 - [ ] [OpenGL](https://www.khronos.org/opengl/) 4.6 (Currently 40%)
 - [ ] [STB](https://github.com/nothings/stb) (Currently 23%)
