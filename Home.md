@@ -20,4 +20,4 @@ Checked item means it is full functional but might be not documented.
 
 |                         Total Progress                         |
 |:--------------------------------------------------------------:|
-| ![total progress](https://progress-bar.dev/27/?title=progress) |
+| ![total progress](https://progress-bar.dev/29/?title=progress) |
