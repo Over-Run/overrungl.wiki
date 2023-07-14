@@ -25,11 +25,13 @@ try (var stack = MemoryStack.stackPush()) {
 }
 ```
 
-Note that you **always** need to use `STBImage.free` to release the memory, because OverrunGL doesn't track it in the debug allocator.
+To load images on classpath, check [Practice 02](../Practice-02-Loading-Binary-Files/) and use `STBImage::loadFromMemory`.
+
+Note that you **always** need to use `STBImage::free` to release the memory, because OverrunGL doesn't track it in the debug allocator.
 
 # Using `BufferedImage` (Not Recommended)
 
-Using `BufferedImage` to load images on classpath is more easy than STB, but seems like slower.
+Using `BufferedImage` to load images on _classpath_ is easier than STB, but seems like slower.
 
 **Note**: It’s default little-endian in C, so if you pass RGBA type to C functions, the array must be order in ABGR.
 
