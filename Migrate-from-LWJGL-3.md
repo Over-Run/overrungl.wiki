@@ -12,7 +12,7 @@ Before migrating, please make sure that you only used the supported bindings for
 
 ## JDK Requirements
 
-OverrunGL requires at least JDK 20 (Currently), and you need to enable the preview features.
+OverrunGL requires at least JDK 21 (Currently), and you need to enable the preview features.
 
 ## Moving Dependencies
 
@@ -21,7 +21,8 @@ We have similar artifact identifiers to LWJGL 3, just rename `lwjgl` to `overrun
 ```groovy
 dependencies {
     //implementation platform("org.lwjgl:lwjgl-bom:3.0.0")
-    implementation platform("io.github.over-run:overrungl-bom:3.0.0")
+    implementation platform("io.github.over-run:overrungl-bom:+")
+    // others same
 }
 ```
 
