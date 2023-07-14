@@ -3,11 +3,11 @@ It creates a window with sky blue background color using GLFW and OpenGL.
 
 ```java
 import overrungl.RuntimeHelper;
-import overrungl.gl.GL;
-import overrungl.gl.GLLoader;
 import overrungl.glfw.Callbacks;
 import overrungl.glfw.GLFW;
 import overrungl.glfw.GLFWErrorCallback;
+import overrungl.opengl.GL;
+import overrungl.opengl.GLLoader;
 import overrungl.util.MemoryStack;
 
 import java.lang.foreign.Arena;
