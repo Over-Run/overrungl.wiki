@@ -2,13 +2,13 @@ This starting program uses JDK 21.
 It creates a window with sky blue background color using GLFW and OpenGL.
 
 ```java
-import org.overrun.glib.RuntimeHelper;
-import org.overrun.glib.gl.GL;
-import org.overrun.glib.gl.GLLoader;
-import org.overrun.glib.glfw.Callbacks;
-import org.overrun.glib.glfw.GLFW;
-import org.overrun.glib.glfw.GLFWErrorCallback;
-import org.overrun.glib.util.MemoryStack;
+import overrungl.RuntimeHelper;
+import overrungl.gl.GL;
+import overrungl.gl.GLLoader;
+import overrungl.glfw.Callbacks;
+import overrungl.glfw.GLFW;
+import overrungl.glfw.GLFWErrorCallback;
+import overrungl.util.MemoryStack;
 
 import java.lang.foreign.Arena;
 import java.lang.foreign.MemorySegment;
@@ -42,6 +42,7 @@ public final class HelloWorld {
         GLFWErrorCallback.createPrint().set();
 
         // Initialize GLFW. Most GLFW functions will not work before doing this.
+        // If you are using Kotlin, you should use the builtin check function
         RuntimeHelper.check(GLFW.init(), "Unable to initialize GLFW");
 
         // Configure GLFW
