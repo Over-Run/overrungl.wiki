@@ -1,8 +1,8 @@
-OverrunGL is designed base on [Java FFM API](https://openjdk.org/jeps/434).
+OverrunGL is designed base on [Java FFM API](https://openjdk.org/jeps/442).
 
 # Interact with Native Libraries
 
-To interact with native libraries, we don’t use JNI or other JNI-like libraries.
+To invoke the functions of the native libraries, we don’t use JNI or other JNI-like libraries, but use method handles.
 
 ## Method Handles
 
@@ -12,16 +12,16 @@ To invoke a native function, we need to create a downcall handle.
 Linker.nativeLinker().downcallHandle(lookup.find("nativeFunction").get(), FunctionDescriptor.of(...));
 ```
 
-```SymbolLookup::find``` returns a nullable optional of `MemorySegment`, so we can use `Optional::orElseThrow` to throw
+```SymbolLookup::find``` returns a nullable `Optional` of `MemorySegment`, so we can use `Optional::orElseThrow` to throw
 an exception when the function is not found.
 
 We can also pass an address of a function pointer, because `downcallHandle` accepts `MemorySegment`.
 
 ```java
-handle = downcallHandle(GLFW.getProcAddress("glGetString") /* it returns a MemorySegment */, FunctionDescriptor.of(ADDRESS, JAVA_INT));
+handle = downcallHandle(GLFW.getProcAddress(arena, "glGetString") /* it returns a MemorySegment */, FunctionDescriptor.of(ADDRESS, JAVA_INT));
 ```
 
-### Invokation
+### Invoking
 
 `MethodHandle::invoke` or `invokeExact` throws a `Throwable`, so we have to catch it or add it to method signature.
 
@@ -53,7 +53,7 @@ The types in the table this below are directly converted from/to C.
 | JAVA_BOOLEAN | boolean        | char/bool  |
 | JAVA_FLOAT   | float          | float      |
 | JAVA_DOUBLE  | double         | double     |
-| ADDRESS      | MemorySegment  | pointer    |
+| ADDRESS      | MemorySegment  | void*      |
 
 Any pointer types can directly convert to `MemorySegment` even if it is a pointer of struct or other pointers of pointer.
 
@@ -63,6 +63,8 @@ Any pointer types can directly convert to `MemorySegment` even if it is a pointe
 ✔️ void**
 ✔️ other_struct******
 ```
+
+`ValueLayout.ADDRESS` with target layout on return type will reinterpret to correspoding size.
 
 ## Naming Convention
 
@@ -75,6 +77,6 @@ GLFW.init();
 GL10C.getString();
 // or
 GL.getString();
-// C: GL_VERSION, should be used with static import
-GLConstC.GL_VERSION
+// C: glfwGetInstanceProcAddress, should be used with static import
+GLFWVulkan.glfwGetInstanceProcAddress();
 ```
