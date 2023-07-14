@@ -12,10 +12,11 @@ OS family names:
 
 # Modules
 
-|      | Module Name | Basename | Version |
-|------|-------------|----------|---------|
-| GLFW | glfw        | glfw3    | 3.3.8   |
-| STB  | stb         | stb      | 0.1.0   |
+|      | Module Name | Basename | Version               |
+|------|-------------|----------|-----------------------|
+| GLFW | glfw        | glfw3    | 3.3.8                 |
+| NFD  | nfd         | nfd      | _overrungl version_   |
+| STB  | stb         | stb      | _overrungl version_   |
 
 The native libraries of these modules can be imported with `io.github.over-run:overrungl-<moduleName>:[overrunglVersion]:natives-<classifier>`.
 
@@ -23,8 +24,9 @@ The native libraries of these modules can be imported with `io.github.over-run:o
 
 The `<classifier>` is in the brackets.
 
-| Module/Arch | Linux x64 (linux)  | Linux ARM32 (linux-arm32) | Linux ARM64 (linux-arm64) | macOS x64 (macos)  | macOS ARM64 (macos-arm64) | Windows x64 (windows) | Windows ARM64 (windows-arm64) |
-|-------------|:------------------:|:-------------------------:|:-------------------------:|:------------------:|:-------------------------:|:---------------------:|:-----------------------------:|
-| GLFW        | :heavy_check_mark: |            :x:            |    :heavy_check_mark:     | :heavy_check_mark: |    :heavy_check_mark:     |  :heavy_check_mark:   |              :x:              |
-| STB         | :heavy_check_mark: |    :heavy_check_mark:     |    :heavy_check_mark:     | :heavy_check_mark: |    :heavy_check_mark:     |  :heavy_check_mark:   |      :heavy_check_mark:       |
+| Module/Arch | Linux x64 (linux) | Linux ARM32 (linux-arm32) | Linux ARM64 (linux-arm64) | macOS x64 (macos) | macOS ARM64 (macos-arm64) | Windows x64 (windows) | Windows ARM64 (windows-arm64) |
+|-------------|:-----------------:|:-------------------------:|:-------------------------:|:-----------------:|:-------------------------:|:---------------------:|:-----------------------------:|
+| GLFW        |         Y         |             N             |             Y             |         Y         |             Y             |           Y           |               N               |
+| NFD         |         Y         |             Y             |             Y             |         Y         |             Y             |           Y           |               Y               |
+| STB         |         Y         |             Y             |             Y             |         Y         |             Y             |           Y           |               Y               |
 
