@@ -2,15 +2,13 @@ This starting program uses JDK 21.
 It creates a window with sky blue background color using GLFW and OpenGL.
 
 ```java
-import overrungl.RuntimeHelper;
 import overrungl.glfw.Callbacks;
 import overrungl.glfw.GLFW;
 import overrungl.glfw.GLFWErrorCallback;
 import overrungl.opengl.GL;
 import overrungl.opengl.GLLoader;
-import overrungl.util.MemoryStack;
+import overrungl.util.CheckUtil;
 
-import java.lang.foreign.Arena;
 import java.lang.foreign.MemorySegment;
 
 /**
@@ -43,7 +41,7 @@ public final class HelloWorld {
 
         // Initialize GLFW. Most GLFW functions will not work before doing this.
         // If you are using Kotlin, you should use the builtin check function
-        RuntimeHelper.check(GLFW.init(), "Unable to initialize GLFW");
+        CheckUtil.check(GLFW.init(), "Unable to initialize GLFW");
 
         // Configure GLFW
         // optional, the current window hints are already the default
@@ -53,12 +51,9 @@ public final class HelloWorld {
         // the window will be resizable
         GLFW.windowHint(GLFW.RESIZABLE, true);
 
-        // Create the window and use the memory stack to allocate the title.
-        // We don't need to use an Arena because the title is short
-        try (var stack = MemoryStack.stackPush()) {
-            window = GLFW.createWindow(arena, 300, 300, "Hello World!", MemorySegment.NULL, MemorySegment.NULL);
-        }
-        RuntimeHelper.check(!RuntimeHelper.isNullptr(window), "Failed to create the GLFW window");
+        // Create the window
+        window = GLFW.createWindow(300, 300, "Hello World!", MemorySegment.NULL, MemorySegment.NULL);
+        CheckUtil.checkNotNullptr(window, "Failed to create the GLFW window");
 
         // Set up a key callback. It will be called every time a key is pressed, repeated or released.
         GLFW.setKeyCallback(window, (handle, key, scancode, action, mods) -> {
@@ -98,7 +93,7 @@ public final class HelloWorld {
         // Load OpenGL capabilities with GLFW.
         // The default loading function uses a compatibility profile,
         // which can access deprecated and removed functions.
-        RuntimeHelper.check(GLLoader.loadConfined(GLFW::ngetProcAddress) != null, "Failed to load OpenGL");
+        CheckUtil.checkNotNull(GLLoader.load(GLFW::getProcAddress), "Failed to load OpenGL");
 
         // Set the clear color
         GL.clearColor(0.4f, 0.6f, 0.9f, 1.0f);
