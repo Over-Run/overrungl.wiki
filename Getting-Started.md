@@ -1,9 +1,10 @@
 This starting program uses JDK 21.  
 It creates a window with sky blue background color using GLFW and OpenGL.
+You can use the [customizer](https://over-run.github.io/overrungl-gen/).
 
 ```java
-import overrungl.glfw.Callbacks;
 import overrungl.glfw.GLFW;
+import overrungl.glfw.GLFWCallbacks;
 import overrungl.glfw.GLFWErrorCallback;
 import overrungl.opengl.GL;
 import overrungl.opengl.GLLoader;
@@ -26,7 +27,7 @@ public final class HelloWorld {
         loop();
 
         // Free the window callbacks and destroy the window
-        Callbacks.free(window);
+        GLFWCallbacks.free(window);
         GLFW.destroyWindow(window);
 
         // Terminate GLFW and remove the error callback
