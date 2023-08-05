@@ -18,7 +18,7 @@ import java.lang.foreign.MemorySegment;
  * @author You
  */
 public final class HelloWorld {
-    /* The window handle */
+    /** The window handle */
     private MemorySegment window;
 
     public void run() {
