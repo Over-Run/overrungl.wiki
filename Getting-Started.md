@@ -94,7 +94,7 @@ public final class HelloWorld {
         // Load OpenGL capabilities with GLFW.
         // The default loading function uses a compatibility profile,
         // which can access deprecated and removed functions.
-        CheckUtil.checkNotNull(GLLoader.load(GLFW::getProcAddress), "Failed to load OpenGL");
+        Objects.requireNonNull(GLLoader.load(GLFW::getProcAddress), "Failed to load OpenGL");
 
         // Set the clear color
         GL.clearColor(0.4f, 0.6f, 0.9f, 1.0f);
