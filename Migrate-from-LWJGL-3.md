@@ -1,6 +1,7 @@
 # Why OverrunGL
 
-OverrunGL has higher performance than LWJGL 3, because we use the FFM API. You can also use a larger memory space.
+OverrunGL uses the FFM API and developers are safe to play with the memory.
+You can also use a larger memory space.
 
 # Migrating
 
@@ -8,28 +9,19 @@ This page introduced how to migrate to OverrunGL.
 
 ## Supported Bindings
 
-Before migrating, please make sure that you only used the supported bindings for OverrunGL. You _might_ also want to add the unsupported bindings yourself, but it is not recommended.
+Before migrating, you should make sure that you only used the supported bindings for OverrunGL.
+
+If you are interested in adding your own binding,
+you can fork this repository and [ask for help](https://github.com/Over-Run/overrungl/discussions).
 
 ## JDK Requirements
 
-OverrunGL requires at least JDK 21 (Currently), and you need to enable the preview features.
+OverrunGL requires at least JDK 21 (current), and you need to enable the preview features.
 
 ## Moving Dependencies
 
-We have similar artifact identifiers to LWJGL 3, just rename `lwjgl` to `overrungl` like this below.
+Use the [customizer](https://over-run.github.io/overrungl-gen/) and select the modules you need.
 
-```groovy
-dependencies {
-    //implementation platform("org.lwjgl:lwjgl-bom:3.0.0")
-    implementation platform("io.github.over-run:overrungl-bom:+")
-    // others same
-}
-```
-
-### Installing Natives
-
-Check the [Installing Natives](Installing-Natives) page.
-
-## Moving Classes
+## Moving Usages
 
 There are some major changes of invoking native functions. Please check the [Basic](Basic) page.
