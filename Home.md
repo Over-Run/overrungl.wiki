@@ -4,7 +4,7 @@ This wiki introduced the design, showed the difference to [LWJGL](https://github
 
 ## Goals
 
-Our goal is to support these 9 libraries with full document:
+Our goal is to support these 9 libraries with necessary documentation:
 
 - [ ] [Assimp](https://github.com/assimp/assimp) (Currently 0%)
 - [ ] [FreeType](https://freetype.org/) (Currently 0%)
