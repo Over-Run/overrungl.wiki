@@ -2,7 +2,9 @@ OverrunGL is designed base on [Java FFM API](https://openjdk.org/jeps/442).
 
 # Interact with Native Libraries
 
-To invoke the functions of the native libraries, we don’t use JNI or other JNI-like libraries, but use method handles.
+To invoke the functions of the native libraries,
+we don’t use JNI native method or other JNI-like libraries,
+but we use method handles.
 
 ## Method Handles
 
