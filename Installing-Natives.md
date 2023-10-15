@@ -8,7 +8,7 @@ OS family names:
 
 - `windows`
 - `linux`
-- `os x`
+- `macos`
 
 # Modules
 
