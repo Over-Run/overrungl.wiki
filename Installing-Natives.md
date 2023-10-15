@@ -12,13 +12,13 @@ OS family names:
 
 # Modules
 
-|      | Module Name | Basename | Version               |
-|------|-------------|----------|-----------------------|
-| GLFW | glfw        | glfw3    | 3.3.8                 |
-| NFD  | nfd         | nfd      | _overrungl version_   |
-| STB  | stb         | stb      | _overrungl version_   |
+|      | Module Name | Basename | Version |
+|------|-------------|----------|---------|
+| GLFW | glfw        | glfw3    | 3.3.8   |
+| NFD  | nfd         | nfd      | 0.1.0.0 |
+| STB  | stb         | stb      | 0.1.0.0 |
 
-The native libraries of these modules can be imported with `io.github.over-run:overrungl-<moduleName>:[overrunglVersion]:natives-<classifier>`.
+The artifact id of these native libraries is `io.github.over-run:overrungl-<moduleName>:[overrunglVersion]:natives-<classifier>`.
 
 ## Supported Architectures
 
