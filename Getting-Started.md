@@ -1,80 +1,76 @@
-This starting program uses JDK 21.  
+This starting program uses JDK 22.  
 It creates a window with sky blue background color using GLFW and OpenGL.
 You can use the [customizer](https://over-run.github.io/overrungl-gen/).
 
 ```java
+import overrun.marshal.Unmarshal;
 import overrungl.glfw.GLFW;
 import overrungl.glfw.GLFWCallbacks;
 import overrungl.glfw.GLFWErrorCallback;
 import overrungl.opengl.GL;
 import overrungl.opengl.GLLoader;
-import overrungl.util.CheckUtil;
 
 import java.lang.foreign.MemorySegment;
+import java.util.Objects;
 
 /**
  * Hello world
  *
  * @author You
  */
-public final class HelloWorld {
-    /** The window handle */
+public final class HelloWorld implements AutoCloseable {
+    private final GLFW glfw = GLFW.INSTANCE;
+    /**
+     * The window handle.
+     */
     private MemorySegment window;
+    /**
+     * The OpenGL context.
+     */
+    private GL gl;
 
-    public void run() {
-        init();
-        load();
-        loop();
-
-        // Free the window callbacks and destroy the window
-        GLFWCallbacks.free(window);
-        GLFW.destroyWindow(window);
-
-        // Terminate GLFW and remove the error callback
-        GLFW.terminate();
-        GLFW.setErrorCallback(null);
-    }
-
-    private void init() {
+    public void start() {
         // Set up an error callback. The default implementation
         // will print the error message in System.err.
         GLFWErrorCallback.createPrint().set();
 
         // Initialize GLFW. Most GLFW functions will not work before doing this.
-        // If you are using Kotlin, you should use the builtin check function
-        CheckUtil.check(GLFW.init(), "Unable to initialize GLFW");
+        // If you are using Kotlin, you can use the builtin check function
+        if (!glfw.init()) throw new IllegalStateException("Failed to initialize GLFW");
 
         // Configure GLFW
         // optional, the current window hints are already the default
-        GLFW.defaultWindowHints();
+        glfw.defaultWindowHints();
         // the window will stay hidden after creation
-        GLFW.windowHint(GLFW.VISIBLE, false);
+        glfw.windowHint(GLFW.VISIBLE, false);
         // the window will be resizable
-        GLFW.windowHint(GLFW.RESIZABLE, true);
+        glfw.windowHint(GLFW.RESIZABLE, true);
 
         // Create the window
-        window = GLFW.createWindow(300, 300, "Hello World!", MemorySegment.NULL, MemorySegment.NULL);
-        CheckUtil.checkNotNullptr(window, "Failed to create the GLFW window");
+        window = glfw.createWindow(300, 300, "Hello World!", MemorySegment.NULL, MemorySegment.NULL);
+        if (Unmarshal.isNullPointer(window)) throw new IllegalStateException("Failed to create the GLFW window");
 
         // Set up a key callback. It will be called every time a key is pressed, repeated or released.
-        GLFW.setKeyCallback(window, (handle, key, scancode, action, mods) -> {
+        glfw.setKeyCallback(window, (handle, key, _, action, _) -> {
             if (key == GLFW.KEY_ESCAPE && action == GLFW.RELEASE) {
                 // We will detect this in the rendering loop
-                GLFW.setWindowShouldClose(window, true);
+                glfw.setWindowShouldClose(handle, true);
+            }
+        });
+        glfw.setFramebufferSizeCallback(window, (_, width, height) -> {
+            // Resize the viewport
+            if (gl != null) {
+                gl.viewport(0, 0, width, height);
             }
         });
 
-        GLFW.setFramebufferSizeCallback(window, (handle, width, height) ->
-            // Resize the viewport
-            GL.viewport(0, 0, width, height));
-
         // Get the resolution of the primary monitor
-        var vidMode = GLFW.getVideoMode(GLFW.getPrimaryMonitor());
+        var vidMode = glfw.getVideoMode(glfw.getPrimaryMonitor());
         if (vidMode != null) {
             // Get the window size passed to GLFW.createWindow
-            var size = GLFW.getWindowSize(window);
+            var size = glfw.getWindowSize(window);
             // Center the window
-            GLFW.setWindowPos(
+            glfw.setWindowPos(
                 window,
                 (vidMode.width() - size.x()) / 2,
                 (vidMode.height() - size.y()) / 2
@@ -82,42 +78,60 @@ public final class HelloWorld {
         }
 
         // Make the OpenGL context current
-        GLFW.makeContextCurrent(window);
+        glfw.makeContextCurrent(window);
         // Enable v-sync
-        GLFW.swapInterval(1);
+        glfw.swapInterval(1);
+
+        // Load OpenGL capabilities with GLFW.
+        // The default loading function uses a forward compatible profile,
+        // which cannot access deprecated and removed functions.
+        gl = Objects.requireNonNull(GLLoader.load(GLLoader.loadFlags(glfw::getProcAddress)), "Failed to load OpenGL");
+        initGL(gl);
 
         // Make the window visible
-        GLFW.showWindow(window);
+        glfw.showWindow(window);
+
+        run();
     }
 
-    private void load() {
-        // Load OpenGL capabilities with GLFW.
-        // The default loading function uses a compatibility profile,
-        // which can access deprecated and removed functions.
-        Objects.requireNonNull(GLLoader.load(GLFW::getProcAddress), "Failed to load OpenGL");
-
+    private void initGL(GL gl) {
         // Set the clear color
-        GL.clearColor(0.4f, 0.6f, 0.9f, 1.0f);
+        gl.clearColor(0.4f, 0.6f, 0.9f, 1.0f);
     }
 
-    private void loop() {
+    public void run() {
         // Run the rendering loop until the user has attempted to close
         // the window or has pressed the ESCAPE key.
-        while (!GLFW.windowShouldClose(window)) {
-            // clear the framebuffer
-            GL.clear(GL.COLOR_BUFFER_BIT | GL.DEPTH_BUFFER_BIT);
-
-            // swap the color buffers
-            GLFW.swapBuffers(window);
-
+        while (!glfw.windowShouldClose(window)) {
             // Poll for window events. The key callback above will only be
             // invoked during this call.
-            GLFW.pollEvents();
+            glfw.pollEvents();
+            render(gl);
         }
     }
 
+    private void render(GL gl) {
+        // clear the framebuffer
+        gl.clear(GL.COLOR_BUFFER_BIT | GL.DEPTH_BUFFER_BIT);
+        // swap the color buffers
+        glfw.swapBuffers(window);
+    }
+
+    @Override
+    public void close() {
+        // Free the window callbacks and destroy the window
+        GLFWCallbacks.free(window);
+        glfw.destroyWindow(window);
+
+        // Terminate GLFW and remove the error callback
+        glfw.terminate();
+        glfw.setErrorCallback(null);
+    }
+
     public static void main(String[] args) {
-        new HelloWorld().run();
+        try (HelloWorld helloWorld = new HelloWorld()) {
+            helloWorld.start();
+        }
     }
 }
 ```
