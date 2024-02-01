@@ -20,9 +20,10 @@ This also applied to array in C.
 // C: void get(int* results);
 void get(MemorySegment results);
 void get(SegmentAllocator allocator, int[] results) {
-    MemorySegment seg = allocator.allocateArray(JAVA_INT, results/* .length */);
+    // we use external libraries
+    MemorySegment seg = Marshal.marshal(allocator, result);
     get(results);
-    RuntimeHelper.toArray(seg, results);
+    Unmarshal.copy(seg, results);
 }
 ```
 
