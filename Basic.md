@@ -1,42 +1,4 @@
-OverrunGL is designed base on [Java FFM API](https://openjdk.org/jeps/442).
-
-# Interact with Native Libraries
-
-To invoke the functions of the native libraries,
-we don’t use JNI native method or other JNI-like libraries,
-but we use method handles.
-
-## Method Handles
-
-To invoke a native function, we need to create a downcall handle.
-
-```java
-Linker.nativeLinker().downcallHandle(lookup.find("nativeFunction").get(), FunctionDescriptor.of(...));
-```
-
-```SymbolLookup::find``` returns a nullable `Optional` of `MemorySegment`, so we can use `Optional::orElseThrow` to throw
-an exception when the function is not found.
-
-We can also pass an address of a function pointer, because `downcallHandle` accepts `MemorySegment`.
-
-```java
-handle = downcallHandle(GLFW.getProcAddress(arena, "glGetString") /* it returns a MemorySegment */, FunctionDescriptor.of(ADDRESS, JAVA_INT));
-```
-
-### Invoking
-
-`MethodHandle::invoke` or `invokeExact` throws a `Throwable`, so we have to catch it or add it to method signature.
-
-We just rethrow the exception we caught, so we can see what happened and create
-an [issue](https://github.com/Over-Run/overrungl/issues).
-
-```java
-try {
-    handle.invokeExact(...);
-} catch (Throwable e) {
-    throw new AssertionError("should not reach here", e);
-}
-```
+OverrunGL is designed base on [Java FFM API](https://openjdk.org/jeps/454). We use [Marshal](https://github.com/Over-Run/marshal) to conveniently generate classes that invoke native functions.
 
 ## C Types -> Java Types
 
@@ -74,11 +36,7 @@ OverrunGL removes the prefix of the macros and functions when the wrapper class 
 
 ```java
 // C: glfwInit()
-GLFW.init();
+glfw.init();
 // C: glGetString()
-GL10C.getString();
-// or
-GL.getString();
-// C: glfwGetInstanceProcAddress, should be used with static import
-GLFWVulkan.glfwGetInstanceProcAddress();
+gl.getString();
 ```
