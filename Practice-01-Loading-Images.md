@@ -45,7 +45,7 @@ Using `BufferedImage` to load images on _classpath_ is easier than STB, but seem
 
 ```java
 // Get input stream
-try (var is = ClassLoader.getSystemResource("Classpath.png")) {
+try (var is = ClassLoader.getSystemResourceAsStream("Classpath.png")) {
     var img = ImageIO.read(is);
     // ---
     // 1. GL_RGBA
