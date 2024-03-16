@@ -13,6 +13,9 @@ import overrungl.opengl.GLLoader;
 import java.lang.foreign.MemorySegment;
 import java.util.Objects;
 
+final int INIT_WIDTH = 300;
+final int INIT_HEIGHT = 300;
+
 final GLFW glfw = GLFW.INSTANCE;
 // The window handle
 MemorySegment window = MemorySegment.NULL;
@@ -33,13 +36,19 @@ void start() {
     // Configure GLFW
     // optional, the current window hints are already the default
     glfw.defaultWindowHints();
-    // the window will stay hidden after creation
-    glfw.windowHint(GLFW.VISIBLE, false);
     // the window will be resizable
     glfw.windowHint(GLFW.RESIZABLE, true);
 
+    // Get the resolution of the primary monitor
+    var vidMode = glfw.getVideoMode(glfw.getPrimaryMonitor());
+    if (vidMode != null) {
+        // Center the window
+        glfw.windowHint(GLFW.POSITION_X, (vidMode.width() - INIT_WIDTH) / 2);
+        glfw.windowHint(GLFW.POSITION_Y, (vidMode.height() - INIT_HEIGHT) / 2);
+    }
+
     // Create the window
-    window = glfw.createWindow(300, 300, "Hello World!", MemorySegment.NULL, MemorySegment.NULL);
+    window = glfw.createWindow(INIT_WIDTH, INIT_HEIGHT, "Hello World!", MemorySegment.NULL, MemorySegment.NULL);
     if (Unmarshal.isNullPointer(window)) {
         throw new IllegalStateException("Failed to create the GLFW window");
     }
@@ -58,19 +67,6 @@ void start() {
         }
     });
 
-    // Get the resolution of the primary monitor
-    var vidMode = glfw.getVideoMode(glfw.getPrimaryMonitor());
-    if (vidMode != null) {
-        // Get the window size passed to GLFW.createWindow
-        var size = glfw.getWindowSize(window);
-        // Center the window
-        glfw.setWindowPos(
-            window,
-            (vidMode.width() - size.x()) / 2,
-            (vidMode.height() - size.y()) / 2
-        );
-    }
-
     // Make the OpenGL context current
     glfw.makeContextCurrent(window);
     // Enable v-sync
@@ -81,9 +77,6 @@ void start() {
     // which cannot access deprecated and removed functions.
     gl = Objects.requireNonNull(GLLoader.load(GLLoader.loadFlags(glfw::getProcAddress)), "Failed to load OpenGL");
     initGL(gl);
-
-    // Make the window visible
-    glfw.showWindow(window);
 
     run();
 }
