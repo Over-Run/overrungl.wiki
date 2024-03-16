@@ -8,7 +8,7 @@ Our goal is to support these 9 libraries with necessary documentation:
 
 - [ ] [Assimp](https://github.com/assimp/assimp) (Currently 0%)
 - [ ] [FreeType](https://freetype.org/) (Currently 0%)
-- [x] [GLFW](https://www.glfw.org/) 3.3.9 (Currently 100%)
+- [x] [GLFW](https://www.glfw.org/) 3.4 (Currently 100%)
 - [x] [Native File Dialog Extended](https://github.com/btzy/nativefiledialog-extended) (Currently 100%)
 - [ ] [OpenAL](https://www.openal.org/) (Currently 0%)
 - [x] [OpenGL](https://www.khronos.org/opengl/) 4.6 (Currently 50%)
