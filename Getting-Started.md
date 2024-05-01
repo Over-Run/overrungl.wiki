@@ -2,6 +2,8 @@ This starter program uses JDK 22.
 It creates a window with sky blue background color using GLFW and OpenGL.
 You can use the [customizer](https://over-run.github.io/overrungl-gen/).
 
+The starter program is from [here](https://github.com/Over-Run/overrungl/blob/main/modules/samples/src/main/java/overrungl/demo/opengl/HelloWorld.java).
+
 ```java
 import overrun.marshal.Unmarshal;
 import overrungl.glfw.GLFW;
