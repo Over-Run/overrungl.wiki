@@ -6,7 +6,7 @@ OverrunGL is designed based on [Java FFM API](https://openjdk.org/jeps/454).
 
 The types in the table this below can be directly converted from/to C.
 
-| Value Layout | Parameter Type | C/C++ Type |
+| Value Layout |   Java Type    | C/C++ Type |
 |--------------|----------------|------------|
 | JAVA_BYTE    | byte           | char       |
 | JAVA_SHORT   | short          | short      |
