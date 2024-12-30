@@ -1,11 +1,10 @@
-OverrunGL is designed base on [Java FFM API](https://openjdk.org/jeps/454). We use [Marshal](https://github.com/Over-Run/marshal) to conveniently generate classes that invoke native functions.
+OverrunGL is designed based on [Java FFM API](https://openjdk.org/jeps/454).
 
 ## C Types -> Java Types
 
-`FunctionDescriptor` is a _carrier_ of the memory layouts. We use a corresponding `FunctionDescriptor` to pass and get
-the values.
+`MemoryLayout`s describes a carrier and the byte size of a type.
 
-The types in the table this below are directly converted from/to C.
+The types in the table this below can be directly converted from/to C.
 
 | Value Layout | Parameter Type | C/C++ Type |
 |--------------|----------------|------------|
@@ -19,24 +18,13 @@ The types in the table this below are directly converted from/to C.
 | JAVA_DOUBLE  | double         | double     |
 | ADDRESS      | MemorySegment  | void*      |
 
-Any pointer types can directly convert to `MemorySegment` even if it is a pointer of struct or other pointers of pointer.
+Any pointer types can be directly converted to `MemorySegment` even if it is a pointer of struct or other pointers of pointer.
 
 ```
 ✔️ int*
 ✔️ my_struct*
 ✔️ void**
-✔️ other_struct******
+✔️ other_struct***
 ```
 
-`ValueLayout.ADDRESS` with target layout on return type will reinterpret to correspoding size.
-
-## Naming Convention
-
-OverrunGL removes the prefix of the macros and functions when the wrapper class name is _similar_ to it.
-
-```java
-// C: glfwInit()
-glfw.init();
-// C: glGetString()
-gl.getString();
-```
+Return values whose memory layout is `ValueLayout.ADDRESS` with target layout will be reinterpreted to correspoding size.
