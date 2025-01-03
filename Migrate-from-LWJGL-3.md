@@ -16,7 +16,7 @@ you can fork this repository and [ask for help](https://github.com/Over-Run/over
 
 ## JDK Requirements
 
-OverrunGL requires at least JDK 22 (current), and you need to enable the preview features.
+OverrunGL requires at least JDK 23 (current).
 
 ## Moving Dependencies
 
