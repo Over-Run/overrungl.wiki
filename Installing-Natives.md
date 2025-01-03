@@ -26,15 +26,15 @@ are `io.github.over-run:overrungl-<moduleName>:[overrunglVersion]:natives-<class
 
 | Name          | &lt;classifier&gt; |
 |---------------|--------------------|
-| FreeBSD x64   | freebsd            |
-| Linux x64     | linux              |
+| FreeBSD x64   | freebsd-x64        |
+| Linux x64     | linux-x64          |
 | Linux arm32   | linux-arm32        |
 | Linux arm64   | linux-arm64        |
 | Linux ppc64le | linux-ppc64le      |
 | Linux riscv64 | linux-riscv64      |
-| macOS x64     | macos              |
+| macOS x64     | macos-x64          |
 | macOS arm64   | macos-arm64        |
-| Windows x64   | windows            |
+| Windows x64   | windows-x64        |
 | Windows arm64 | windows-arm64      |
 
 | Module | Unsupported Arch |
