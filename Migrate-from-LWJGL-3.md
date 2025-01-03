@@ -24,4 +24,4 @@ Use the [customizer](https://over-run.github.io/overrungl-gen/) and select the m
 
 ## Moving Usages
 
-There are some major changes of invoking native functions. Please check the [Basic](Basic) page.
+There are some major changes of invoking native functions. Please check the [OpenGL Guide](OpenGL-Guide) page.
