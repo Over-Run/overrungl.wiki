@@ -1,1 +1,1 @@
-Copyright (c) 2022-2024 Overrun Organization. In case of any problems with this wiki, please search or create an [issue](https://github.com/Over-Run/overrungl/issues).
+Copyright (c) 2022-2025 Overrun Organization. In case of any problems with this wiki, please search or create an [issue](https://github.com/Over-Run/overrungl/issues).
