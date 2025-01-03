@@ -7,22 +7,21 @@ No-`const` pointer types can be assigned from native functions. We overload it t
 ```java
 // C: void load(int* result)
 void load(MemorySegment result);
-void load(SegmentAllocator allocator, int[] result) {
+void load(SegmentAllocator allocator, @Out int[] result) {
     MemorySegment seg = allocator.allocate(JAVA_INT);
     load(seg);
     result[0] = seg.get(JAVA_INT, 0);
 }
 ```
 
-This also applied to array in C.
+This also applies to array in C.
 
 ```java
 // C: void get(int* results);
 void get(MemorySegment results);
-void get(SegmentAllocator allocator, int[] results) {
-    // we use external libraries
-    MemorySegment seg = Marshal.marshal(allocator, result);
-    get(results);
+void get(SegmentAllocator allocator, @Out int[] results) {
+    MemorySegment seg = Marshal.marshal(allocator, results);
+    get(seg);
     Unmarshal.copy(seg, results);
 }
 ```
@@ -33,6 +32,6 @@ For `const` array type, simply allocate an array.
 // C: void set(int* const values);
 void set(MemorySegment values);
 void set(SegmentAllocator allocator, int[] values) {
-    set(allocator.allocateArray(JAVA_INT, values));
+    set(Marshal.marshal(allocator, values));
 }
 ```
