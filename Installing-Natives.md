@@ -1,4 +1,4 @@
-The library loader first find the shared library from path `${overrungl.natives}/basename.suffix`.
+The library loader first find the shared library from path `${overrungl.natives}/basename.suffix` which `overrungl.natives` is a system property.
 
 If shared library not found in local, then find it in jar with path
 `moduleName/osFamilyName-nativeArch/basename.suffix` and extract it
@@ -17,7 +17,8 @@ OS family names:
 |--------------------------|-------------|----------|
 | GLFW                     | glfw        | glfw     |
 | NFD (Native File Dialog) | nfd         | nfd      |
-| STB                      | stb         | stb      |
+| OpenAL                   | openal      | openal   |
+| stb                      | stb         | stb      |
 
 The artifact id of these native libraries
 are `io.github.over-run:overrungl-<moduleName>:[overrunglVersion]:natives-<classifier>`.
@@ -41,4 +42,5 @@ are `io.github.over-run:overrungl-<moduleName>:[overrunglVersion]:natives-<class
 |--------|------------------|
 | GLFW   | None             |
 | NFD    | None             |
-| STB    | None             |
+| OpenAL | None             |
+| stb    | None             |
