@@ -28,3 +28,5 @@ Any pointer types can be directly converted to `MemorySegment` even if it is a p
 ```
 
 Return values whose memory layout is `ValueLayout.ADDRESS` with target layout will be reinterpreted to correspoding size.
+
+Note that C `int` might be implicitly converted to Java `boolean` by declaring the layout to `JAVA_BOOLEAN`, but you cannot do that in struct, since `JAVA_BOOLEAN` is 1 byte.
