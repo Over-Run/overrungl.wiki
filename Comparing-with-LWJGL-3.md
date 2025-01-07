@@ -10,6 +10,10 @@ OverrunGL uses the [FFM API](https://openjdk.org/jeps/454) instead of JNI, which
 
 OverrunGL uses `MemorySegment` instead of NIO `Buffer`s, which not only expands the region of memory that can be accessed to range of `long`, but also avoids annoying `flip` and `clear` methods.
 
+## No `long` pointers
+
+OverrunGL uses `MemorySegment` instead of `long` to represent memory addresses, which distinguishes addresses from numbers.
+
 # Disadvantages
 
 ## Less bindings
