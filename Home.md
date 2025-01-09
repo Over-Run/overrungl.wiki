@@ -14,5 +14,5 @@ Our current goal is to support these libraries:
 - [x] [OpenAL](https://www.openal.org/) (100%)
 - [x] [OpenGL](https://www.khronos.org/opengl/) 4.6 (100%)
 - [x] [stb](https://github.com/nothings/stb) (100%)
-- [ ] [Vulkan](https://www.vulkan.org/) (0%)
+- [x] [Vulkan](https://www.vulkan.org/) (100%)
 - [ ] [Zstandard](https://facebook.github.io/zstd/) (0%)
