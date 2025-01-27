@@ -2,27 +2,15 @@ The pointer type of method parameters are all converted to `MemorySegment`.
 
 # Access and Assign
 
-No-`const` pointer types can be assigned from native functions. We overload it to array type.
+No-`const` pointer types can be assigned from native functions.
 
 ```java
-// C: void load(int* result)
-void load(MemorySegment result);
-void load(SegmentAllocator allocator, @Out int[] result) {
-    MemorySegment seg = allocator.allocate(JAVA_INT);
+// C: void load(int* results)
+void load(MemorySegment results);
+void load(SegmentAllocator allocator, int[] results) {
+    MemorySegment seg = MemoryUtil.allocArray(allocator, results);
     load(seg);
-    result[0] = seg.get(JAVA_INT, 0);
-}
-```
-
-This also applies to array in C.
-
-```java
-// C: void get(int* results);
-void get(MemorySegment results);
-void get(SegmentAllocator allocator, @Out int[] results) {
-    MemorySegment seg = Marshal.marshal(allocator, results);
-    get(seg);
-    Unmarshal.copy(seg, results);
+    MemoryUtil.copy(seg, results);
 }
 ```
 
@@ -32,6 +20,6 @@ For `const` array type, simply allocate an array.
 // C: void set(int* const values);
 void set(MemorySegment values);
 void set(SegmentAllocator allocator, int[] values) {
-    set(Marshal.marshal(allocator, values));
+    set(MemoryUtil.allocArray(allocator, values));
 }
 ```
