@@ -15,6 +15,6 @@ void main() {
 OverrunGL provides single parameter/return overloads for `glGen*`, `glCreate*` and `glDelete*` functions. For `glGen*` and `glCreate*`, there is no parameter and a return value. For `glDelete*`, there is a parameter accepting an OpenGL object to be deleted.
 
 ```java
-void glGen/glCreate*(int n, @Out MemorySegment dst) -> int glGen/glCreate*()
+void glGen/glCreate*(int n, MemorySegment dst) -> int glGen/glCreate*()
 void glDelete*(int n, MemorySegment objs) -> void glDelete*(int obj)
 ```
