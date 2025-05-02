@@ -1,4 +1,4 @@
-This starter program uses JDK 23.  
+This starter program uses JDK 24.  
 It creates a window with sky blue background color using GLFW and OpenGL.
 You can use the [customizer](https://over-run.github.io/overrungl-gen/) to generate dependencies.
 
