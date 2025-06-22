@@ -1,16 +1,8 @@
 We often need to load images such as creating a textures. There are 2 methods to do it.
 
-# Using STB
+# Using `stb_image`
 
-Using STB to load images is very easy.
-
-```java
-// ref pw, ph, pc for width, height and components
-int[] pw = new int[1], ph = new int[1], pc = new int[1];
-var img = stbi_load("Local.png", pw, ph, pc, STBI_rgb_alpha);
-gl.TexImage2D(..., img);
-stbi_image_free(img);
-```
+Using `stb_image` to load images is very easy.
 
 or
 
@@ -19,7 +11,7 @@ try (var stack = MemoryStack.pushLocal()) {
     var pw = stack.allocate(JAVA_INT);
     var ph = stack.allocate(JAVA_INT);
     var pc = stack.allocate(JAVA_INT);
-    var img = stbi_load("Local.png", pw, ph, pc, STBI_rgb_alpha);
+    var img = stbi_load(stack.allocateFrom("Local.png"), pw, ph, pc, STBI_rgb_alpha);
     gl.TexImage2D(..., img);
     stbi_image_free(img);
 }
@@ -39,7 +31,7 @@ Note that you can use `STBImage::stbi_image_free` or `MemoryUtil::free` to relea
 
 # Using `BufferedImage`
 
-Using `BufferedImage` to load images on _classpath_ is easier than STB, but might be slower since it loads AWT.
+Using `BufferedImage` to load images on _classpath_ is easier than stb, but might be slower since it loads AWT.
 
 **Note**: It's default little-endian in C, so if you use RGBA type of C functions, the array must be reordered in ABGR.
 
