@@ -1,6 +1,6 @@
-The library loader first find the shared library from path `${overrungl.natives}/basename.suffix` which `overrungl.natives` is a system property.
+The library loader first finds the shared library from path `${overrungl.natives}/basename.suffix` where `overrungl.natives` is a system property.
 
-If shared library not found in local, then find it in jar with path
+If the shared library is not found on local, then the loader will find it on classpath with path
 `moduleName/osFamilyName-nativeArch/basename.suffix` and extract it
 to `${java.io.tmpdir}/overrungl${user.name}/basename-version.suffix`.
 
@@ -19,9 +19,10 @@ OS family names:
 | NFD (Native File Dialog) | nfd         | nfd      |
 | OpenAL                   | openal      | openal   |
 | stb                      | stb         | stb      |
+| Vulkan Memory Allocator  | vma         | VulkanMemoryAllocator |
 
-The artifact id of these native libraries
-are `io.github.over-run:overrungl-<moduleName>:[overrunglVersion]:natives-<classifier>`.
+The artifact id of these native libraries are
+`io.github.over-run:overrungl-<moduleName>:[overrunglVersion]:natives-<classifier>`.
 
 ## Supported Architectures
 
@@ -37,10 +38,3 @@ are `io.github.over-run:overrungl-<moduleName>:[overrunglVersion]:natives-<class
 | macOS arm64   | macos-arm64        |
 | Windows x64   | windows-x64        |
 | Windows arm64 | windows-arm64      |
-
-| Module | Unsupported Arch |
-|--------|------------------|
-| GLFW   | None             |
-| NFD    | None             |
-| OpenAL | None             |
-| stb    | None             |
