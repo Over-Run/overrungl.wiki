@@ -27,7 +27,7 @@ glfwSetErrorCallback(GLFWErrorFun.alloc(Arena.global(), (error_code, description
 ## Limitations
 
 1. The implementation of upcall interfaces **should not** throw any exceptions, or the JVM will terminate abruptly.
-2. The automatic arena (`Arena::ofAuto`) **should not** be used. JVM is unable to trace usages of upcall after one passed to native code, causing use-after-free issues.
+2. The automatic arena (`Arena::ofAuto`) **should not** be used without holding a strong reference of the upcall stub. JVM is unable to trace usages of upcall after one passed to native code, causing use-after-free issues.
 
 A minimal reproducible example of how automatic arena causes JVM crash:
 
@@ -39,4 +39,11 @@ void main() {
     System.gc(); // try to close arena
     glfwInitHint(0, 0); // JVM crash!
 }
+```
+
+A simple fix to this is to introduce a variable, so that the upcall stub will be valid until `main` returns.
+
+```java
+var stub = GLFWErrorFun.alloc(Arena.ofAuto(), ...);
+glfwSetErrorCallback(stub);
 ```
